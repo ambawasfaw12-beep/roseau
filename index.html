@@ -1,0 +1,978 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Roseau Hotel & Spa | Simple & Beautiful Hotel in Gondar</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Premium Google Fonts: Playfair Display for clean elegant titles, Inter for simple clean text -->
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght=0,400..900;1,400..900&family=Inter:wght=300;400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <style>
+        body {
+            background-color: #0b0f19; /* Deep dark blue-slate background to make glass pop beautifully */
+            font-family: 'Inter', sans-serif;
+            scroll-behavior: smooth;
+            overflow-x: hidden;
+        }
+        
+        .font-serif {
+            font-family: 'Playfair Display', Georgia, serif;
+        }
+
+        /* Premium Shadow for High-Contrast Readable White Text */
+        .text-shadow-premium {
+            text-shadow: 0 2px 8px rgba(0, 0, 0, 0.7);
+        }
+
+        /* LIGHT GLASS: Perfect for highly readable text cards */
+        .glass-light { 
+            background: rgba(255, 255, 255, 0.75); 
+            backdrop-filter: blur(20px); 
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.4); 
+            box-shadow: 0 10px 40px -10px rgba(0, 0, 0, 0.25);
+        }
+
+        /* DARK GLASS: Perfect for primary elements, spa and chat boxes */
+        .glass-dark { 
+            background: rgba(15, 23, 42, 0.65); 
+            backdrop-filter: blur(20px); 
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.15); 
+            box-shadow: 0 20px 50px -15px rgba(0, 0, 0, 0.5);
+        }
+        
+        /* NAVIGATION GLASS: Sticky floating frosted navbar */
+        .navbar-glass { 
+            background: rgba(255, 255, 255, 0.8); 
+            backdrop-filter: blur(15px); 
+            -webkit-backdrop-filter: blur(15px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.3); 
+        }
+
+        /* CUSTOM BACKGROUND GLOWING ORBS (Makes the glassmorphism layout feel alive) */
+        .bg-glow-orange {
+            position: fixed;
+            width: 500px;
+            height: 500px;
+            background: radial-gradient(circle, rgba(217, 119, 6, 0.2) 0%, rgba(217, 119, 6, 0) 70%);
+            border-radius: 50%;
+            filter: blur(50px);
+            z-index: -10;
+        }
+
+        .bg-glow-teal {
+            position: fixed;
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle, rgba(13, 148, 136, 0.15) 0%, rgba(13, 148, 136, 0) 70%);
+            border-radius: 50%;
+            filter: blur(60px);
+            z-index: -10;
+        }
+
+        /* Social Media Hover Animations */
+        .social-wrapper { position: relative; display: inline-block; }
+        .social-icon {
+            position: relative; display: flex; align-items: center; justify-content: center;
+            width: 3rem; height: 3rem; border-radius: 50%; border: 1px solid rgba(255, 255, 255, 0.2);
+            overflow: hidden; text-decoration: none; color: #cbd5e1;
+            transition: border-color 0.3s ease, transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(4px);
+        }
+        .social-icon .fill {
+            position: absolute; bottom: 0; left: 0; width: 100%; height: 0;
+            transition: height 0.3s cubic-bezier(0.4, 0, 0.2, 1); z-index: 0;
+        }
+        .social-wrapper:hover .social-icon { 
+            border-color: transparent; 
+            transform: scale(1.15);
+        }
+        .social-wrapper:hover .social-icon .fill { height: 100%; }
+        .social-icon svg { position: relative; z-index: 10; transition: color 0.3s ease; }
+        .social-wrapper:hover .social-icon svg { color: white; }
+        
+        .facebook .fill { background-color: #1877F2; }
+        .instagram .fill { background: linear-gradient(45deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%); }
+        .tiktok .fill { background-color: #000000; }
+        
+        /* Floating Tooltips */
+        .social-tooltip {
+            position: absolute; bottom: 125%; left: 50%; transform: translateX(-50%) translateY(10px);
+            background-color: #0f172a; color: white; padding: 6px 12px; border-radius: 8px;
+            font-size: 0.75rem; font-weight: 600; opacity: 0; visibility: hidden;
+            transition: all 0.3s cubic-bezier(0.68, -0.55, 0.265, 1.55); white-space: nowrap; z-index: 20;
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.3);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        .social-tooltip::after {
+            content: ''; position: absolute; top: 100%; left: 50%; transform: translateX(-50%);
+            border-width: 5px; border-style: solid; border-color: #0f172a transparent transparent transparent;
+        }
+        .social-wrapper:hover .social-tooltip {
+            opacity: 1; visibility: visible; transform: translateX(-50%) translateY(0);
+        }
+
+        /* Gold Colored Elegant Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 10px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #0b0f19;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #d97706;
+            border-radius: 5px;
+            border: 2px solid #0b0f19;
+        }
+    </style>
+</head>
+<body class="text-slate-950 antialiased selection:bg-amber-100 selection:text-amber-900">
+
+    <!-- Glowing background colors for dynamic Glassmorphism theme -->
+    <div class="bg-glow-orange top-10 left-10 animate-pulse" style="animation-duration: 8s;"></div>
+    <div class="bg-glow-teal bottom-20 right-10 animate-pulse" style="animation-duration: 12s;"></div>
+    <div class="bg-glow-orange top-[120vh] right-[15%]"></div>
+    <div class="bg-glow-teal top-[240vh] left-[10%]"></div>
+
+    <!-- UPPER CONCIERGE PHONE BANNER -->
+    <div class="bg-amber-950 text-amber-100/90 text-xs font-semibold uppercase tracking-wider py-2.5 px-4 text-center border-b border-amber-900/30 hidden sm:block relative z-50">
+        Best services in Gondar • Call us directly: <span class="text-amber-400 font-bold">+251 907 366 898</span>
+    </div>
+
+    <!-- MAIN NAVIGATION BAR -->
+    <nav class="navbar-glass sticky top-0 z-50 p-3.5 px-4 md:px-12 flex justify-between items-center shadow-md">
+        <a href="#home" class="flex items-center gap-3 hover:opacity-95 transition">
+            <!-- Official Company Logo Integrated cleanly with border -->
+            <img src="photo_2024-02-26_09-27-04.jpg" alt="Roseau Hotel & Spa Logo" class="h-10 sm:h-12 w-auto object-contain rounded-lg bg-white p-0.5 shadow-sm border border-slate-200">
+            <div class="flex flex-col">
+                <span class="text-xl md:text-2xl font-serif font-bold tracking-tight text-slate-900 leading-none">
+                    Roseau<span class="font-sans font-light text-amber-600 ml-1">Hotel & Spa</span>
+                </span>
+                <span class="text-[9px] uppercase tracking-wider font-bold text-amber-800 mt-1">Gondar, Ethiopia</span>
+            </div>
+        </a>
+        
+        <!-- Navigation Menu -->
+        <div class="hidden lg:flex space-x-6 xl:space-x-8 font-semibold text-xs uppercase tracking-wider text-slate-700">
+            <a href="#home" class="hover:text-amber-700 transition">Home</a>
+            <a href="#about" class="hover:text-amber-700 transition">Our Story</a>
+            <a href="#amenities" class="hover:text-amber-700 transition">What We Offer</a>
+            <a href="#rooms" class="hover:text-amber-700 transition">Rooms</a>
+            <a href="#spa" class="hover:text-amber-700 transition">Spa & AI Helper</a>
+            <a href="#dining" class="hover:text-amber-700 transition">Food</a>
+            <a href="#proximity" class="hover:text-amber-700 transition">Places Near Us</a>
+            <a href="#booking-section" class="hover:text-amber-700 transition">Book Now</a>
+        </div>
+        
+        <div class="flex items-center gap-3">
+            <a href="#booking-section" class="hidden sm:inline-block bg-amber-800 text-white px-6 py-2.5 rounded-full text-xs font-bold uppercase tracking-wider hover:bg-slate-950 transition duration-300 shadow-lg">
+                Book A Room
+            </a>
+            
+            <!-- Mobile Menu Toggle Button (Hamburger) -->
+            <button onclick="toggleMobileMenu()" class="lg:hidden p-2 text-slate-800 focus:outline-none hover:text-amber-700 transition" aria-label="Toggle Navigation Menu">
+                <svg id="hamburger-icon" class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+                </svg>
+                <svg id="close-icon" class="w-6 h-6 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+                </svg>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Mobile Navigation Drawer -->
+    <div id="mobile-menu" class="hidden lg:hidden navbar-glass fixed top-[112px] sm:top-[128px] left-0 w-full z-40 shadow-xl border-b border-slate-200/50 py-6 transition-all duration-300 ease-in-out">
+        <div class="flex flex-col space-y-4 px-8 font-bold text-xs uppercase tracking-wider text-slate-800">
+            <a href="#home" onclick="toggleMobileMenu()" class="hover:text-amber-700 transition py-1 border-b border-slate-100">Home</a>
+            <a href="#about" onclick="toggleMobileMenu()" class="hover:text-amber-700 transition py-1 border-b border-slate-100">Our Story</a>
+            <a href="#amenities" onclick="toggleMobileMenu()" class="hover:text-amber-700 transition py-1 border-b border-slate-100">What We Offer</a>
+            <a href="#rooms" onclick="toggleMobileMenu()" class="hover:text-amber-700 transition py-1 border-b border-slate-100">Rooms</a>
+            <a href="#spa" onclick="toggleMobileMenu()" class="hover:text-amber-700 transition py-1 border-b border-slate-100">Spa & AI Helper</a>
+            <a href="#dining" onclick="toggleMobileMenu()" class="hover:text-amber-700 transition py-1 border-b border-slate-100">Food</a>
+            <a href="#proximity" onclick="toggleMobileMenu()" class="hover:text-amber-700 transition py-1 border-b border-slate-100">Places Near Us</a>
+            <a href="#booking-section" onclick="toggleMobileMenu()" class="hover:text-amber-700 transition py-1">Book Now</a>
+            <a href="#booking-section" onclick="toggleMobileMenu()" class="sm:hidden bg-amber-800 text-white px-5 py-3.5 rounded-full text-center text-xs font-bold uppercase tracking-wider hover:bg-slate-950 transition duration-300 shadow-md">
+                Book A Room
+            </a>
+        </div>
+    </div>
+
+    <!-- HERO HEADER SECTION -->
+    <header id="home" class="relative min-h-[90vh] md:min-h-[95vh] flex flex-col items-center justify-center text-center p-4 sm:p-6 lg:p-12 mt-4">
+        <!-- Background Image behind Glass -->
+        <div class="absolute inset-0 z-0 overflow-hidden rounded-[2rem] sm:rounded-[3rem] mx-2 sm:mx-6 shadow-2xl">
+            <div class="absolute inset-0 bg-gradient-to-b from-slate-950/80 via-slate-950/40 to-slate-950/90 z-10"></div>
+            <img src="https://images.unsplash.com/photo-1542314831-068cd1dbfeeb?q=80&w=2070&auto=format&fit=crop" class="w-full h-full object-cover transform scale-105" alt="Roseau Hotel & Spa Gondar Background">
+        </div>
+
+        <!-- Super Frosted Glass Hero Card -->
+        <div class="relative z-20 glass-light p-6 sm:p-12 md:p-16 rounded-[2.5rem] max-w-4xl mx-4 border border-white/50">
+            <div class="inline-flex items-center gap-2 bg-amber-100/90 text-amber-950 font-bold text-[10px] tracking-widest uppercase px-4 py-2 rounded-full mb-6">
+                <span class="w-2.5 h-2.5 rounded-full bg-emerald-600 animate-pulse"></span>
+                Official 4-Star Boutique Hotel
+            </div>
+            <!-- Added Company Brand Logo Mark in Hero Body -->
+            <img src="photo_2024-02-26_09-27-04.jpg" alt="Roseau Hotel Logo Mark" class="h-16 sm:h-20 w-auto mx-auto object-contain mb-4 rounded-xl bg-white p-1 shadow-sm">
+            
+            <h1 class="text-3xl sm:text-5xl md:text-6xl font-serif font-medium text-slate-950 leading-tight mb-6">
+                A Beautiful & Quiet Hotel <br>in Gondar City
+            </h1>
+            <p class="text-sm sm:text-base md:text-lg text-slate-800 font-normal max-w-2xl mx-auto mb-10 leading-relaxed">
+                Welcome to our cozy, beautiful hotel. We have extremely fast fiber internet (250+ Mbps), a nice relaxing spa, and we are only 5 minutes away from the famous Gondar Castles.
+            </p>
+            <div class="flex flex-col sm:flex-row gap-4 justify-center items-center">
+                <!-- Changed button text from 15 rooms to Rooms as requested -->
+                <a href="#rooms" class="w-full sm:w-auto bg-amber-800 text-white px-8 py-4 rounded-full font-bold uppercase tracking-wider text-xs hover:bg-slate-950 hover:scale-105 transition duration-300 shadow-lg text-center">
+                    See Our Rooms
+                </a>
+                <!-- Live direct booking integration -->
+                <a href="https://www.booking.com/hotel/et/roseau-and-spa.html" target="_blank" class="w-full sm:w-auto bg-emerald-700 text-white border border-emerald-500 px-8 py-4 rounded-full font-bold uppercase tracking-wider text-xs hover:bg-emerald-900 transition duration-300 text-center shadow-lg flex items-center justify-center gap-2">
+                    <span class="w-2 h-2 rounded-full bg-green-300 animate-ping"></span>
+                    Check Live Availability & Prices
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- MAIN BODY SECTIONS -->
+    <main class="space-y-16 sm:space-y-24 py-16 sm:py-24">
+        
+        <!-- ABOUT OUR BOUTIQUE HOTEL & HONEST ADVISORY -->
+        <section id="about" class="container mx-auto px-4 sm:px-6 grid lg:grid-cols-2 gap-10 sm:gap-16 items-center">
+            <div class="glass-light p-6 sm:p-10 md:p-14 rounded-[2rem] sm:rounded-[2.5rem] border border-white/40 shadow-lg">
+                <span class="text-xs font-bold tracking-wider text-amber-800 uppercase block mb-3">Cozy and Peaceful</span>
+                <h2 class="text-3xl sm:text-4xl font-serif font-medium text-slate-950 mb-6">About Our Hotel</h2>
+                <div class="w-20 h-1 bg-amber-600/70 mb-8 rounded-full"></div>
+                
+                <p class="text-slate-800 leading-relaxed mb-6 font-normal text-sm sm:text-base">
+                    Roseau Hotel & Spa is a cozy, quiet, and friendly hotel. We take very good care of you. We are located in a safe and nice place next to Noor Hospital on A3 Engineer Simegnw Street.
+                </p>
+                <p class="text-slate-700 leading-relaxed mb-8 font-normal text-xs sm:text-sm">
+                    We are close to Gondar Castles and only 19 minutes away from Gondar Airport. We provide a clean, beautiful place to rest, work, and enjoy your holiday in Ethiopia.
+                </p>
+
+                <!-- HONEST SIMPLE NOTE (Building absolute trust with guests) -->
+                <div class="bg-amber-100/60 rounded-2xl p-4 sm:p-6 border border-amber-200/50 flex gap-4">
+                    <span class="text-2xl mt-0.5 shrink-0">🛎️</span>
+                    <div>
+                        <h4 class="font-bold text-xs text-amber-950 uppercase tracking-wider mb-1">Important Note for Guests</h4>
+                        <p class="text-xs text-amber-900 leading-relaxed">
+                            To keep our hotel quiet and peaceful, we do not have a lift (elevator). But do not worry! Our strong staff will carry all your heavy bags up the stairs for free at any time!
+                        </p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="relative group px-2 sm:px-0">
+                <!-- Glowing backing ring -->
+                <div class="absolute -inset-1.5 bg-gradient-to-r from-amber-600 to-amber-900 rounded-[2rem] sm:rounded-[3rem] blur opacity-30 group-hover:opacity-50 transition duration-1000"></div>
+                <div class="relative rounded-[2rem] sm:rounded-[3rem] overflow-hidden shadow-2xl h-[360px] sm:h-[500px]">
+                    <img src="https://images.unsplash.com/photo-1582719508461-905c673771fd?auto=format&fit=crop&w=800&h=1100" class="w-full h-full object-cover hover:scale-105 transition duration-700" alt="Roseau Boutique Design">
+                    <div class="absolute bottom-6 left-6 right-6 glass-light p-4 rounded-2xl border border-white/40">
+                        <p class="text-xs font-semibold text-slate-950 italic">"A very clean, quiet, and friendly place in the historical center of Gondar."</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- AMENITIES (WHAT WE OFFER) -->
+        <section id="amenities" class="container mx-auto px-4 sm:px-6">
+            <div class="text-center mb-12 sm:mb-16">
+                <span class="text-xs font-bold tracking-wider text-amber-400 uppercase block mb-3">Free Services for You</span>
+                <!-- TEXT COLOR FORCED TO WHITE AND PREMIUM TEXT-SHADOW FOR HIGHEST READABILITY -->
+                <h2 class="text-3xl sm:text-4xl font-serif font-medium text-white text-shadow-premium mb-2">Awesome Services We Offer</h2>
+                <p class="text-xs sm:text-sm text-slate-300 max-w-lg mx-auto mt-3">We have everything you need to enjoy your trip and do your work easily.</p>
+                <div class="w-16 h-1 bg-amber-600/50 mx-auto mt-6 rounded-full"></div>
+            </div>
+            
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6">
+                <!-- Very Fast WiFi Card -->
+                <div class="glass-light p-6 sm:p-8 rounded-[2rem] hover:-translate-y-1.5 transition duration-300 shadow-sm hover:shadow-xl border border-white/50 relative overflow-hidden group">
+                    <div class="absolute top-0 right-0 bg-amber-500 text-[9px] font-bold uppercase tracking-wider text-white px-3.5 py-1 rounded-bl-xl">High Speed</div>
+                    <div class="text-4xl mb-4 group-hover:scale-110 transition duration-300">📶</div>
+                    <h4 class="font-serif text-lg font-bold text-slate-950 mb-1">Super Fast WiFi</h4>
+                    <p class="text-xs text-amber-800 mb-2 font-semibold">250+ Mbps fiber internet</p>
+                    <p class="text-xs text-slate-700 font-light leading-relaxed">Extremely fast internet in all rooms. You can easily do video calls or watch movies with no loading.</p>
+                </div>
+                
+                <!-- Complimentary Daily Breakfast Card -->
+                <div class="glass-light p-6 sm:p-8 rounded-[2rem] hover:-translate-y-1.5 transition duration-300 shadow-sm hover:shadow-xl border border-white/50 group">
+                    <div class="text-4xl mb-4 group-hover:scale-110 transition duration-300">🍳</div>
+                    <h4 class="font-serif text-lg font-bold text-slate-950 mb-1">Free Breakfast</h4>
+                    <p class="text-xs text-amber-800 mb-2 font-semibold">Every morning (7:00 – 10:00 AM)</p>
+                    <p class="text-xs text-slate-700 font-light leading-relaxed">Eat fresh local food, tasty eggs, sweet breads, and drink real Ethiopian coffee for free every single day.</p>
+                </div>
+
+                <!-- In-Room Coffee / Tea Maker Card -->
+                <div class="glass-light p-6 sm:p-8 rounded-[2rem] hover:-translate-y-1.5 transition duration-300 shadow-sm hover:shadow-xl border border-white/50 group">
+                    <div class="text-4xl mb-4 group-hover:scale-110 transition duration-300">☕</div>
+                    <h4 class="font-serif text-lg font-bold text-slate-950 mb-1">Tea & Coffee Maker</h4>
+                    <p class="text-xs text-amber-800 mb-2 font-semibold">In All Rooms</p>
+                    <p class="text-xs text-slate-700 font-light leading-relaxed">Every room has a private machine to make fresh hot coffee or tea. Enjoy hot drinks whenever you want.</p>
+                </div>
+
+                <!-- Fitness Center Card -->
+                <div class="glass-light p-6 sm:p-8 rounded-[2rem] hover:-translate-y-1.5 transition duration-300 shadow-sm hover:shadow-xl border border-white/50 group">
+                    <div class="text-4xl mb-4 group-hover:scale-110 transition duration-300">🏋️‍♂️</div>
+                    <h4 class="font-serif text-lg font-bold text-slate-950 mb-1">Fitness Center</h4>
+                    <p class="text-xs text-amber-800 mb-2 font-semibold">Clean Gym Room</p>
+                    <p class="text-xs text-slate-700 font-light leading-relaxed">Stay strong and healthy. We have modern, clean workout machines and weights for you to use anytime.</p>
+                </div>
+                
+                <!-- Complimentary Airport pick-up Card -->
+                <div class="glass-light p-6 sm:p-8 rounded-[2rem] hover:-translate-y-1.5 transition duration-300 shadow-sm hover:shadow-xl border border-white/50 group">
+                    <div class="text-4xl mb-4 group-hover:scale-110 transition duration-300">✈️</div>
+                    <h4 class="font-serif text-lg font-bold text-slate-950 mb-1">Free Airport Shuttle</h4>
+                    <p class="text-xs text-amber-800 mb-2 font-semibold">19 minutes to Airport</p>
+                    <p class="text-xs text-slate-700 font-light leading-relaxed">We will pick you up from Gondar Airport and bring you to the hotel for free. No stress, safe travel.</p>
+                </div>
+                
+                <!-- 24/7 Security Parking Card -->
+                <div class="glass-light p-6 sm:p-8 rounded-[2rem] hover:-translate-y-1.5 transition duration-300 shadow-sm hover:shadow-xl border border-white/50 group">
+                    <div class="text-4xl mb-4 group-hover:scale-110 transition duration-300">🛡️</div>
+                    <h4 class="font-serif text-lg font-bold text-slate-950 mb-1">Safe Free Parking</h4>
+                    <p class="text-xs text-amber-800 mb-2 font-semibold">24/7 Guards & Security</p>
+                    <p class="text-xs text-slate-700 font-light leading-relaxed">We have a private parking area with professional guards. Your car is completely safe with us day and night.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- COZY ROOMS SECTION -->
+        <section id="rooms" class="container mx-auto px-4 sm:px-6">
+            <div class="text-center mb-12 sm:mb-16">
+                <span class="text-xs font-bold tracking-wider text-amber-400 uppercase block mb-3">Choose Your Perfect Stay</span>
+                <!-- TEXT COLOR FORCED TO WHITE AND PREMIUM TEXT-SHADOW FOR HIGHEST READABILITY -->
+                <h2 class="text-3xl sm:text-4xl md:text-5xl font-serif font-medium text-white text-shadow-premium mb-2">Our Beautiful Rooms</h2>
+                <p class="text-xs sm:text-sm text-slate-300 max-w-xl mx-auto mt-3">We have clean, beautiful rooms. All rooms have very fast WiFi, tea/coffee maker and premium cozy beds.</p>
+                <div class="w-16 h-1 bg-amber-600/50 mx-auto mt-5 rounded-full"></div>
+            </div>
+            
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
+                <!-- Boutique Single Room Card -->
+                <div class="glass-light p-6 sm:p-8 rounded-[2.5rem] hover:shadow-2xl transition duration-300 flex flex-col justify-between border border-white/50 group">
+                    <div>
+                        <div class="overflow-hidden rounded-[1.8rem] mb-6 relative">
+                            <img src="https://images.unsplash.com/photo-1590490360182-c33d57733427?auto=format&fit=crop&w=400&h=300" class="w-full h-52 object-cover group-hover:scale-105 transition duration-500" alt="Boutique Single Room">
+                            <div class="absolute bottom-3 left-3 bg-slate-900/80 text-white text-[9px] uppercase tracking-wider font-bold px-3 py-1 rounded-full backdrop-blur-sm">Solo Work Approved</div>
+                        </div>
+                        <h3 class="text-xl sm:text-2xl font-serif font-bold text-slate-950 mb-2">Boutique Single Room</h3>
+                        <p class="text-slate-500 text-xs mb-4">Children age 1-2 stay for free</p>
+                        <p class="text-slate-700 text-xs sm:text-sm mb-6 leading-relaxed">
+                            Has 1 clean and cozy Queen bed, a private coffee or tea maker, a simple work table, a flat-screen TV, a private bathroom, and free printing service.
+                        </p>
+                    </div>
+                    <div>
+                        <div class="font-serif font-bold text-2xl text-amber-800 mb-4">14,500 ETB <span class="font-sans text-xs text-slate-500">/ night</span></div>
+                        <div class="space-y-2">
+                            <button onclick="scrollToBooking('Boutique Single Room')" class="block w-full text-center bg-slate-950 text-white py-3.5 rounded-full font-bold uppercase tracking-wider text-[10px] hover:bg-amber-800 transition duration-300 shadow-md">
+                                Reserve with Front Desk
+                            </button>
+                            <a href="https://www.booking.com/hotel/et/roseau-and-spa.html" target="_blank" class="block w-full text-center bg-emerald-700 text-white py-2 rounded-full font-bold uppercase tracking-wider text-[9px] hover:bg-emerald-900 transition duration-200 shadow-sm">
+                                📅 See Available Dates
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Premium Double Room Card -->
+                <div class="glass-light p-6 sm:p-8 rounded-[2.5rem] hover:shadow-2xl transition duration-300 flex flex-col justify-between border border-amber-600/30 relative group">
+                    <div class="absolute top-4 right-4 bg-amber-600 text-white text-[9px] font-bold uppercase tracking-wider px-4 py-1.5 rounded-full shadow-md z-10">Best Choice</div>
+                    <div>
+                        <div class="overflow-hidden rounded-[1.8rem] mb-6 relative">
+                            <img src="https://images.unsplash.com/photo-1566665797739-1674de7a421a?auto=format&fit=crop&w=400&h=300" class="w-full h-52 object-cover group-hover:scale-105 transition duration-500" alt="Premium Double Room">
+                            <div class="absolute bottom-3 left-3 bg-slate-900/80 text-white text-[9px] uppercase tracking-wider font-bold px-3 py-1 rounded-full backdrop-blur-sm">Double Queen Setup</div>
+                        </div>
+                        <h3 class="text-xl sm:text-2xl font-serif font-bold text-slate-950 mb-2">Premium Double Room</h3>
+                        <p class="text-slate-500 text-xs mb-4">Children age 1-2 stay for free</p>
+                        <p class="text-slate-700 text-xs sm:text-sm mb-6 leading-relaxed">
+                            Has 2 big Queen beds, a beautiful view of Gondar hills, a private coffee or tea maker, a private bathroom, and a hot espresso setup.
+                        </p>
+                    </div>
+                    <div>
+                        <div class="font-serif font-bold text-2xl text-amber-800 mb-4">16,667 ETB <span class="font-sans text-xs text-slate-500">/ night</span></div>
+                        <div class="space-y-2">
+                            <button onclick="scrollToBooking('Premium Double Room')" class="block w-full text-center bg-amber-800 text-white py-3.5 rounded-full font-bold uppercase tracking-wider text-[10px] hover:bg-slate-950 transition duration-300 shadow-md">
+                                Reserve with Front Desk
+                            </button>
+                            <a href="https://www.booking.com/hotel/et/roseau-and-spa.html" target="_blank" class="block w-full text-center bg-emerald-700 text-white py-2 rounded-full font-bold uppercase tracking-wider text-[9px] hover:bg-emerald-900 transition duration-200 shadow-sm">
+                                📅 See Available Dates
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Roseau Spa Suite Card -->
+                <div class="glass-light p-6 sm:p-8 rounded-[2.5rem] hover:shadow-2xl transition duration-300 flex flex-col justify-between border border-white/50 group">
+                    <div>
+                        <div class="overflow-hidden rounded-[1.8rem] mb-6 relative">
+                            <img src="https://images.unsplash.com/photo-1578683010236-d716f9a3f461?auto=format&fit=crop&w=400&h=300" class="w-full h-52 object-cover group-hover:scale-105 transition duration-500" alt="Roseau Spa Suite">
+                            <div class="absolute bottom-3 left-3 bg-slate-900/80 text-white text-[9px] uppercase tracking-wider font-bold px-3 py-1 rounded-full backdrop-blur-sm">Includes Free Spa Pass</div>
+                        </div>
+                        <h3 class="text-xl sm:text-2xl font-serif font-bold text-slate-950 mb-2">Roseau Spa Suite</h3>
+                        <p class="text-slate-500 text-xs mb-4">Children age 1-2 stay for free</p>
+                        <p class="text-slate-700 text-xs sm:text-sm mb-6 leading-relaxed">
+                            Very big luxury room with a private warm hot-tub inside, a coffee or tea maker, amazing views of the city hills, and free access to our steam room.
+                        </p>
+                    </div>
+                    <div>
+                        <div class="font-serif font-bold text-2xl text-amber-800 mb-4">18,500 ETB <span class="font-sans text-xs text-slate-500">/ night</span></div>
+                        <div class="space-y-2">
+                            <button onclick="scrollToBooking('Roseau Spa Suite')" class="block w-full text-center bg-slate-950 text-white py-3.5 rounded-full font-bold uppercase tracking-wider text-[10px] hover:bg-amber-800 transition duration-300 shadow-md">
+                                Reserve with Front Desk
+                            </button>
+                            <a href="https://www.booking.com/hotel/et/roseau-and-spa.html" target="_blank" class="block w-full text-center bg-emerald-700 text-white py-2 rounded-full font-bold uppercase tracking-wider text-[9px] hover:bg-emerald-900 transition duration-200 shadow-sm">
+                                📅 See Available Dates
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ROSEAU HEALTH CENTER & SPA -->
+        <section id="spa" class="container mx-auto px-4 sm:px-6">
+            <div class="glass-dark p-6 sm:p-12 md:p-16 rounded-[2.5rem] sm:rounded-[3.5rem] text-white flex flex-col lg:flex-row items-center gap-10 sm:gap-16 shadow-2xl relative overflow-hidden">
+                <div class="absolute -top-10 -right-10 w-40 h-40 bg-amber-500/15 rounded-full blur-3xl"></div>
+                <div class="absolute -bottom-10 -left-10 w-40 h-40 bg-amber-800/25 rounded-full blur-3xl"></div>
+
+                <div class="flex-1 text-center lg:text-left z-10">
+                    <span class="text-xs font-bold tracking-wider text-amber-400 uppercase block mb-3">Roseau Spa & Massage</span>
+                    <h2 class="text-3xl sm:text-4xl md:text-5xl font-serif font-medium mb-6 leading-tight text-white">Relax Your Body and Mind</h2>
+                    <p class="text-slate-300 mb-6 text-sm sm:text-base font-light leading-relaxed">
+                        Enjoy our hot steam rooms, warm private jacuzzi, and expert massage therapies. It is the perfect way to relax after traveling.
+                    </p>
+                    
+                    <!-- SIMPLE SPA LAWS BOX -->
+                    <div class="bg-amber-950/60 rounded-2xl p-4 border border-amber-500/20 text-left max-w-xl mx-auto lg:mx-0 mb-8 space-y-2 text-xs">
+                        <div class="flex items-center gap-2 font-bold text-amber-300 uppercase tracking-wider text-[10px]">
+                            <span>⚠️</span> IMPORTANT SPA RULES:
+                        </div>
+                        <p class="text-amber-100/90 leading-relaxed">
+                            • Children under 14 years old cannot go to the steam room or jacuzzi. <br>
+                            • Please book your massage at least 3 hours before so we can prepare.
+                        </p>
+                    </div>
+
+                    <button onclick="toggleAI()" class="bg-amber-500 text-slate-950 px-8 py-4 rounded-full font-bold uppercase tracking-wider text-xs hover:bg-white hover:scale-105 transition duration-300 shadow-lg">
+                        Talk with our AI Spa Helper
+                    </button>
+                </div>
+
+                <div class="w-full lg:w-1/3 glass-light p-6 sm:p-8 rounded-[2rem] text-slate-950 border-none relative z-10">
+                    <h3 class="font-serif font-bold text-lg mb-4 text-slate-900 border-b border-slate-200/50 pb-2">Easy Spa Options</h3>
+                    <ul class="space-y-4 text-xs">
+                        <li class="flex items-start gap-3">
+                            <span class="text-lg">🌿</span>
+                            <div>
+                                <strong class="block text-slate-950 font-bold">Strong Muscle Massage</strong>
+                                <p class="text-slate-700 font-light mt-0.5">Helps to fix tight back and neck muscles after you walk around the castles.</p>
+                            </div>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <span class="text-lg">🌸</span>
+                            <div>
+                                <strong class="block text-slate-950 font-bold">Soft Swedish Massage</strong>
+                                <p class="text-slate-700 font-light mt-0.5">Very gentle, soft massage that helps you fully relax and sleep well.</p>
+                            </div>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <span class="text-lg">💧</span>
+                            <div>
+                                <strong class="block text-slate-950 font-bold">Hot Steam Room Session</strong>
+                                <p class="text-slate-700 font-light mt-0.5">Warm, wet steam room to clean your skin and relax your joints.</p>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- DINING & COFFEE COURT -->
+        <section id="dining" class="container mx-auto px-4 sm:px-6 grid lg:grid-cols-2 gap-12 sm:gap-16 items-center">
+            <div class="overflow-hidden rounded-[2.5rem] shadow-2xl order-2 lg:order-1 relative group px-2 sm:px-0">
+                <img src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=800&h=600" class="w-full h-[360px] sm:h-[450px] object-cover hover:scale-105 transition duration-700" alt="Roseau Fine Dining & Ethiopian Espresso">
+                <div class="absolute inset-0 bg-gradient-to-t from-slate-950/70 to-transparent"></div>
+                <div class="absolute bottom-6 left-6 right-6 text-white text-xs">
+                    <p class="font-bold uppercase tracking-wider text-amber-400 mb-1">Ethiopian Coffee Ceremony</p>
+                    <p class="font-light">We serve free fresh-roasted Ethiopian coffee every day in our beautiful garden.</p>
+                </div>
+            </div>
+            
+            <div class="glass-light p-6 sm:p-12 rounded-[2rem] sm:rounded-[2.5rem] order-1 lg:order-2 shadow-xl border border-white/40">
+                <span class="text-xs font-bold tracking-wider text-amber-800 uppercase block mb-3">Delicious Food for You</span>
+                <h2 class="text-3xl sm:text-4xl font-serif font-medium text-slate-950 mb-6">Ethiopian & Western Meals</h2>
+                <div class="w-20 h-1 bg-amber-600/70 mb-8 rounded-full"></div>
+                <p class="text-slate-800 leading-relaxed mb-6 font-normal text-sm sm:text-base">
+                    Enjoy tasty traditional Ethiopian food (like fresh Injera and coffee) or clean international meals. Our chef buys fresh food from the Gondar local market every morning to cook for you.
+                </p>
+                <p class="text-slate-700 leading-relaxed mb-8 font-normal text-xs sm:text-sm">
+                    We also have **2 clean bars** inside where you can drink beer, wine, or cocktails in the evening. If you want to stay in your bed, we can deliver hot food directly to your room!
+                </p>
+                <div class="flex flex-wrap gap-2.5">
+                    <span class="px-4 py-2 bg-slate-900/5 rounded-full text-xs font-semibold text-slate-800">Fresh Injera</span>
+                    <span class="px-4 py-2 bg-slate-900/5 rounded-full text-xs font-semibold text-slate-800">Ethiopian Coffee Roast</span>
+                    <span class="px-4 py-2 bg-slate-900/5 rounded-full text-xs font-semibold text-slate-800">Tasty Burgers & Pasta</span>
+                    <span class="px-4 py-2 bg-slate-900/5 rounded-full text-xs font-semibold text-slate-800">Room Meal Delivery</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- GEOGRAPHIC LANDMARK PROXIMITY CARD -->
+        <section id="proximity" class="container mx-auto px-4 sm:px-6">
+            <div class="glass-light p-6 sm:p-12 rounded-[2.5rem] shadow-2xl border border-white/40">
+                <div class="grid lg:grid-cols-3 gap-8 sm:gap-12 items-center">
+                    <div class="lg:col-span-1">
+                        <span class="text-xs font-bold tracking-wider text-amber-800 uppercase block mb-3">Save Your Time</span>
+                        <h2 class="text-2xl sm:text-3xl md:text-4xl font-serif font-medium text-slate-950 leading-tight">Very Close to Gondar Castles</h2>
+                        <div class="w-16 h-1 bg-amber-600/60 mt-5 rounded-full mb-6"></div>
+                        <p class="text-xs sm:text-sm text-slate-700 leading-relaxed font-light">
+                            Roseau Hotel is located in the middle of Gondar. You do not need to sit in a car for a long time to visit beautiful places.
+                        </p>
+                    </div>
+                    
+                    <div class="lg:col-span-2 grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-6">
+                        <!-- Fasilides' Bath -->
+                        <div class="bg-white/60 p-5 rounded-2xl border border-slate-200/50 hover:border-amber-500/40 transition duration-300">
+                            <div class="flex items-center gap-3 mb-2.5">
+                                <span class="text-2xl">🏛️</span>
+                                <h4 class="font-bold text-sm text-slate-950">Fasilides' Bath</h4>
+                            </div>
+                            <p class="text-[11px] text-slate-700 mb-3 font-normal">A peaceful, beautiful holy pool and stone walls.</p>
+                            <span class="inline-block bg-amber-100 text-amber-950 text-[10px] font-bold px-3 py-1 rounded-full">Only 1.7 Miles Away</span>
+                        </div>
+                        
+                        <!-- Royal Enclosure -->
+                        <div class="bg-white/60 p-5 rounded-2xl border border-slate-200/50 hover:border-amber-500/40 transition duration-300">
+                            <div class="flex items-center gap-3 mb-2.5">
+                                <span class="text-2xl">🏰</span>
+                                <h4 class="font-bold text-sm text-slate-950">Fasil Ghebbi Castles</h4>
+                            </div>
+                            <p class="text-[11px] text-slate-700 mb-3 font-normal">The legendary stone royal castles and towers.</p>
+                            <span class="inline-block bg-amber-100 text-amber-950 text-[10px] font-bold px-3 py-1 rounded-full">7 Minutes Drive (~5.0 KM)</span>
+                        </div>
+                        
+                        <!-- Saturday Market -->
+                        <div class="bg-white/60 p-5 rounded-2xl border border-slate-200/50 hover:border-amber-500/40 transition duration-300">
+                            <div class="flex items-center gap-3 mb-2.5">
+                                <span class="text-2xl">🛍️</span>
+                                <h4 class="font-bold text-sm text-slate-950">Saturday Market</h4>
+                            </div>
+                            <p class="text-[11px] text-slate-700 mb-3 font-normal">Where local people sell spices, fabrics, and items.</p>
+                            <span class="inline-block bg-amber-100 text-amber-950 text-[10px] font-bold px-3 py-1 rounded-full">Only 4.2 KM Away</span>
+                        </div>
+                        
+                        <!-- Airport Express -->
+                        <div class="bg-white/60 p-5 rounded-2xl border border-slate-200/50 hover:border-amber-500/40 transition duration-300">
+                            <div class="flex items-center gap-3 mb-2.5">
+                                <span class="text-2xl">✈️</span>
+                                <h4 class="font-bold text-sm text-slate-950">Gondar Airport (GDQ)</h4>
+                            </div>
+                            <p class="text-[11px] text-slate-700 mb-3 font-normal">Easy transport to the airport. Remember, our shuttle is free!</p>
+                            <span class="inline-block bg-amber-100 text-amber-950 text-[10px] font-bold px-3 py-1 rounded-full">19 Minutes Shuttle</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- LIVE GOOGLE MAP -->
+        <section id="map-section" class="container mx-auto px-4 sm:px-6">
+            <div class="text-center mb-10">
+                <span class="text-xs font-bold tracking-wider text-amber-400 uppercase block mb-3">Our Location Map</span>
+                <!-- TEXT COLOR FORCED TO WHITE AND PREMIUM TEXT-SHADOW FOR HIGHEST READABILITY -->
+                <h2 class="text-3xl sm:text-4xl font-serif font-medium text-white text-shadow-premium mb-2">Located Next to Noor Hospital</h2>
+                <p class="text-xs text-slate-300 max-w-sm mx-auto mt-2 font-light">A3 Engineer Simegnw, Gondar, Amhara Region, Ethiopia.</p>
+                <div class="w-12 h-1 bg-amber-600/50 mx-auto mt-4 rounded-full"></div>
+            </div>
+            
+            <div class="glass-light p-3 sm:p-5 rounded-[2.5rem] shadow-2xl max-w-5xl mx-auto border border-white/50">
+                <div class="overflow-hidden rounded-[2rem] h-[320px] sm:h-[450px] relative w-full shadow-inner">
+                    <!-- Google Maps Pinpoint targeted exactly at Roseau Hotel and Spa, Gondar, Ethiopia -->
+                    <iframe src="https://maps.google.com/maps?q=Roseau+Hotel+and+Spa,+A3+Engineer+simegnw+near+Noor+hospital,+Gondar,+Ethiopia&t=&z=16&ie=UTF8&iwloc=&output=embed" width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+                </div>
+            </div>
+        </section>
+
+        <!-- DIRECT RESERVATION FORM & ONLINE BOOKING HUB -->
+        <section id="booking-section" class="container mx-auto px-4 sm:px-6 scroll-mt-28">
+            <div class="grid lg:grid-cols-12 gap-8 max-w-6xl mx-auto items-stretch">
+                
+                <!-- COLUMN 1: LIVE BOOKING SITE HOOK (Fast calendar see available) -->
+                <div class="lg:col-span-5 dark glass-dark p-6 sm:p-10 rounded-[2.5rem] border border-white/10 flex flex-col justify-between text-white shadow-2xl relative overflow-hidden">
+                    <div class="absolute top-0 right-0 bg-emerald-600 text-[10px] font-bold uppercase tracking-wider text-white px-5 py-2 rounded-bl-2xl shadow-sm">
+                        Live Calendar Check
+                    </div>
+                    <div>
+                        <span class="text-xs font-bold text-emerald-400 uppercase tracking-widest block mb-2">Option 1: Book Instantly</span>
+                        <h3 class="text-2xl sm:text-3xl font-serif font-medium text-white mb-4 leading-snug">See Available Rooms Online</h3>
+                        <p class="text-xs text-slate-300 leading-relaxed font-light mb-6">
+                            Want to check open dates and price changes instantly? Use our direct OTA portal on Booking.com. It is secure, quick, and guarantees your space.
+                        </p>
+                        
+                        <div class="space-y-3 mb-8">
+                            <div class="flex items-center gap-3 bg-white/5 p-3 rounded-xl border border-white/5">
+                                <span class="text-xl">⭐</span>
+                                <p class="text-xs text-slate-200"><strong>4.7 Out of 5 Stars</strong> based on 130+ guest reviews.</p>
+                            </div>
+                            <div class="flex items-center gap-3 bg-white/5 p-3 rounded-xl border border-white/5">
+                                <span class="text-xl">💳</span>
+                                <p class="text-xs text-slate-200"><strong>Flexible Payment:</strong> Pay online or cash upon arrival.</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="space-y-2.5">
+                        <a href="https://www.booking.com/hotel/et/roseau-and-spa.html" target="_blank" class="block w-full text-center bg-emerald-600 hover:bg-emerald-700 text-white py-4 rounded-full font-bold uppercase tracking-wider text-xs transition duration-300 shadow-lg">
+                            Go to Booking.com Page
+                        </a>
+                        <p class="text-[9px] text-slate-400 text-center font-light">
+                            Also listed on <a href="https://ms.hotels.com/en/ho3148608320/roseau-hotel-and-spa-gondar-ethiopia/" target="_blank" class="underline hover:text-white">Hotels.com</a> & <a href="https://www.agoda.com/en-nz/roseau-hotel-and-spa/hotel/gondar-et.html" target="_blank" class="underline hover:text-white">Agoda</a>.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- COLUMN 2: DIRECT WHATSAPP RESERVATION FORM -->
+                <div class="lg:col-span-7 glass-light p-6 sm:p-10 md:p-12 rounded-[2.5rem] shadow-2xl border border-white/60 flex flex-col justify-between">
+                    <div>
+                        <span class="text-xs font-bold tracking-wider text-amber-800 uppercase block mb-2">Option 2: Personal Booking</span>
+                        <h3 class="text-2xl sm:text-3xl font-serif font-medium text-slate-950 mb-3">Reserve on WhatsApp</h3>
+                        <p class="text-xs text-slate-600 mb-6 font-light">Fill your details below, and we will prepare your room directly through the chat!</p>
+                    </div>
+
+                    <form id="whatsappBookingForm" class="space-y-4">
+                        <div class="grid sm:grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-[10px] font-semibold uppercase tracking-wider text-slate-600 mb-1.5" for="client-name">Your Full Name</label>
+                                <input required type="text" id="client-name" placeholder="e.g. Yoseph Ambaw" class="w-full p-3.5 rounded-xl bg-white/85 border border-slate-900/10 text-xs focus:outline-none focus:border-amber-600 focus:bg-white transition">
+                            </div>
+                            <div>
+                                <label class="block text-[10px] font-semibold uppercase tracking-wider text-slate-600 mb-1.5" for="client-phone">Your Phone Number</label>
+                                <input required type="tel" id="client-phone" placeholder="e.g. +251 907 366 898" class="w-full p-3.5 rounded-xl bg-white/85 border border-slate-900/10 text-xs focus:outline-none focus:border-amber-600 focus:bg-white transition">
+                            </div>
+                        </div>
+
+                        <div class="grid sm:grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-[10px] font-semibold uppercase tracking-wider text-slate-600 mb-1.5" for="client-email">Email Address (Optional)</label>
+                                <input type="email" id="client-email" placeholder="e.g. name@example.com" class="w-full p-3.5 rounded-xl bg-white/85 border border-slate-900/10 text-xs focus:outline-none focus:border-amber-600 focus:bg-white transition">
+                            </div>
+                            <div>
+                                <label class="block text-[10px] font-semibold uppercase tracking-wider text-slate-600 mb-1.5" for="client-room">Select Cozy Room</label>
+                                <select id="client-room" class="w-full p-3.5 rounded-xl bg-white/85 border border-slate-900/10 text-xs focus:outline-none focus:border-amber-600 focus:bg-white transition">
+                                    <option value="Boutique Single Room">Boutique Single Room (14,500 ETB / night)</option>
+                                    <option value="Premium Double Room">Premium Double Room (16,667 ETB / night)</option>
+                                    <option value="Roseau Spa Suite">Roseau Spa Suite (18,500 ETB / night)</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="grid sm:grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-[10px] font-semibold uppercase tracking-wider text-slate-600 mb-1.5" for="check-in">Check-In Date</label>
+                                <input required type="date" id="check-in" class="w-full p-3.5 rounded-xl bg-white/85 border border-slate-900/10 text-xs focus:outline-none focus:border-amber-600 focus:bg-white transition">
+                            </div>
+                            <div>
+                                <label class="block text-[10px] font-semibold uppercase tracking-wider text-slate-600 mb-1.5" for="check-out">Check-Out Date</label>
+                                <input required type="date" id="check-out" class="w-full p-3.5 rounded-xl bg-white/85 border border-slate-900/10 text-xs focus:outline-none focus:border-amber-600 focus:bg-white transition">
+                            </div>
+                        </div>
+
+                        <!-- Family Advice Info block -->
+                        <div class="bg-amber-100/60 p-3 rounded-xl text-[10px] text-amber-950 font-semibold border border-amber-200/50">
+                             👶 <strong>Family Bonus:</strong> Little kids from 1 to 2 years old stay for free. Let us know if you are bringing children.
+                        </div>
+
+                        <button type="submit" class="w-full bg-amber-800 text-white py-4 rounded-full font-bold uppercase tracking-wider text-xs hover:bg-slate-950 transition duration-300 shadow-lg flex items-center justify-center gap-2">
+                            <!-- WhatsApp SVG -->
+                            <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24"><path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946C.06 5.348 5.397.01 12.008.01c3.202.001 6.212 1.246 8.477 3.513 2.266 2.268 3.507 5.28 3.505 8.484-.004 6.657-5.34 11.997-11.953 11.997-2.005-.001-3.973-.502-5.734-1.456L0 24zm6.59-4.846c1.6.95 3.188 1.449 4.825 1.451 5.436 0 9.86-4.37 9.864-9.799.002-2.63-1.023-5.101-2.885-6.965C16.528 1.975 14.067 1.01 11.524 1.01c-5.441 0-9.866 4.372-9.87 9.802 0 1.76.476 3.48 1.38 5.02l-.994 3.634 3.75-.972zm12.357-7.404c-.329-.164-1.943-.955-2.242-1.063-.3-.11-.518-.165-.736.164-.218.329-.844 1.063-1.035 1.281-.19.219-.382.245-.71.082-1.016-.508-1.748-.942-2.446-2.138-.186-.319.186-.296.531-.983.055-.11.027-.205-.014-.287s-.736-1.768-.952-2.29c-.211-.508-.426-.438-.588-.446l-.503-.01c-.177 0-.463.065-.705.325-.242.26-1.12 1.093-1.12 2.664s1.146 3.09 1.302 3.302c.156.212 2.256 3.424 5.464 4.802.763.328 1.359.524 1.823.67.767.243 1.465.209 2.016.127.615-.093 1.943-.792 2.215-1.556.272-.764.272-1.419.19-1.555-.08-.137-.3-.22-.63-.383z"/></svg>
+                            Reserve Room on WhatsApp
+                        </button>
+                    </form>
+                </div>
+                
+            </div>
+        </section>
+
+        <!-- PHOTO ARCHIVE / GALLERY SHOWCASE -->
+        <section class="container mx-auto px-4 sm:px-6">
+            <div class="text-center mb-12 sm:mb-16">
+                <span class="text-xs font-bold tracking-wider text-amber-400 uppercase block mb-3">View Our Hotel Photos</span>
+                <!-- TEXT COLOR FORCED TO WHITE AND PREMIUM TEXT-SHADOW FOR HIGHEST READABILITY -->
+                <h2 class="text-3xl sm:text-4xl font-serif font-medium text-white text-shadow-premium mb-2">Look Inside Roseau</h2>
+                <div class="w-12 h-1 bg-amber-600/50 mx-auto mt-4 rounded-full"></div>
+            </div>
+            
+            <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
+                <div class="overflow-hidden rounded-[2rem] shadow-md group relative">
+                    <img src="https://images.unsplash.com/photo-1571896349842-33c89424de2d?auto=format&fit=crop&w=400&h=300" class="w-full h-44 sm:h-72 object-cover hover:scale-110 transition duration-500" alt="Boutique Room Visual">
+                    <div class="absolute bottom-3 left-3 bg-slate-900/80 text-[10px] text-white px-3 py-1 rounded-full backdrop-blur-sm opacity-0 group-hover:opacity-100 transition duration-300">Cozy Room</div>
+                </div>
+                <div class="overflow-hidden rounded-[2rem] shadow-md group relative">
+                    <img src="https://images.unsplash.com/photo-1544161515-4ab6ce6db874?auto=format&fit=crop&w=400&h=300" class="w-full h-44 sm:h-72 object-cover hover:scale-110 transition duration-500" alt="Professional Spa">
+                    <div class="absolute bottom-3 left-3 bg-slate-900/80 text-[10px] text-white px-3 py-1 rounded-full backdrop-blur-sm opacity-0 group-hover:opacity-100 transition duration-300">Spa Room</div>
+                </div>
+                <div class="overflow-hidden rounded-[2rem] shadow-md group relative">
+                    <img src="https://images.unsplash.com/photo-1582719508461-905c673771fd?auto=format&fit=crop&w=400&h=300" class="w-full h-44 sm:h-72 object-cover hover:scale-110 transition duration-500" alt="Boutique Lobby">
+                    <div class="absolute bottom-3 left-3 bg-slate-900/80 text-[10px] text-white px-3 py-1 rounded-full backdrop-blur-sm opacity-0 group-hover:opacity-100 transition duration-300">Quiet Lounge</div>
+                </div>
+                <div class="overflow-hidden rounded-[2rem] shadow-md group relative">
+                    <img src="https://images.unsplash.com/photo-1540555700478-4be289fbecef?auto=format&fit=crop&w=400&h=300" class="w-full h-44 sm:h-72 object-cover hover:scale-110 transition duration-500" alt="Courtyard View">
+                    <div class="absolute bottom-3 left-3 bg-slate-900/80 text-[10px] text-white px-3 py-1 rounded-full backdrop-blur-sm opacity-0 group-hover:opacity-100 transition duration-300">Garden Court</div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- FOOTER SECTION -->
+    <footer id="contact" class="bg-slate-950 text-white py-16 sm:py-20 border-t border-white/10 relative overflow-hidden">
+        <div class="absolute inset-0 bg-gradient-to-b from-transparent to-amber-950/20 pointer-events-none"></div>
+        <div class="container mx-auto px-4 sm:px-6 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-10 sm:gap-16 relative z-10">
+            
+            <div>
+                <!-- Brand Identity Logo Integrated Cleanly in Footer -->
+                <img src="photo_2024-02-26_09-27-04.jpg" alt="Roseau Hotel & Spa Corporate Logo" class="h-16 w-auto object-contain rounded-xl bg-white p-1 mb-4 shadow-lg border border-slate-200">
+                <h4 class="text-xl font-serif font-bold mb-4 tracking-wide text-white">Roseau Hotel & Spa</h4>
+                <p class="text-slate-400 text-xs sm:text-sm font-light leading-relaxed mb-6">
+                    A beautiful, cozy 4-star hotel in Gondar. We have very fast WiFi and quiet rooms. Excellent for resting or doing your work.
+                </p>
+                <div class="bg-slate-900/80 p-4 rounded-xl border border-white/5">
+                    <p class="text-[9px] uppercase font-bold text-amber-500 tracking-wider mb-1">Book Your Space</p>
+                    <p class="text-[11px] text-slate-300 font-light font-sans">Highly recommended to book early to secure your spot during tourist seasons.</p>
+                </div>
+            </div>
+            
+            <div>
+                <h4 class="text-[10px] sm:text-xs font-semibold uppercase tracking-wider mb-6 text-amber-500">Quick Links</h4>
+                <ul class="space-y-3 text-slate-400 text-xs sm:text-sm font-sans">
+                    <li><a href="#home" class="hover:text-white transition duration-200 font-light">Home</a></li>
+                    <li><a href="#about" class="hover:text-white transition duration-200 font-light">Our Story</a></li>
+                    <li><a href="#rooms" class="hover:text-white transition duration-200 font-light">Cozy Rooms</a></li>
+                    <li><a href="#spa" class="hover:text-white transition duration-200 font-light">Spa & Steam</a></li>
+                    <li><a href="#proximity" class="hover:text-white transition duration-200 font-light">Gondar Places</a></li>
+                </ul>
+            </div>
+            
+            <div>
+                <h4 class="text-[10px] sm:text-xs font-semibold uppercase tracking-wider mb-6 text-amber-500">Contact Us Directly</h4>
+                <p class="text-slate-400 text-xs sm:text-sm font-light mb-4 flex items-start gap-2.5">
+                    <span class="text-base text-amber-500 leading-none">📍</span>
+                    <span>A3 Engineer Simegnw, Next to Noor Hospital, Gondar, Amhara Region, 6200, Ethiopia.</span>
+                </p>
+                <p class="text-white font-bold text-base sm:text-lg mt-2 flex items-center gap-2.5">
+                    <span class="text-lg text-amber-500">📞</span>
+                    <span>+251 907 366 898</span>
+                </p>
+                <p class="text-slate-400 text-xs mt-4 flex items-center gap-2.5">
+                    <span class="text-base text-amber-500">✉️</span>
+                    <span class="hover:text-white transition"><a href="mailto:ambawasfaw12@gmail.com">ambawasfaw12@gmail.com</a></span>
+                </p>
+            </div>
+            
+            <div>
+                <h4 class="text-[10px] sm:text-xs font-semibold uppercase tracking-wider mb-6 text-amber-500">Our Social Pages</h4>
+                <div class="flex gap-4 mb-6">
+                    <!-- Facebook Icon -->
+                    <div class="social-wrapper">
+                        <span class="social-tooltip">Facebook</span>
+                        <a href="https://facebook.com" target="_blank" class="social-icon facebook" aria-label="Our Facebook">
+                            <span class="fill"></span>
+                            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M22 12c0-5.523-4.477-10-10-10S2 6.477 2 12c0 4.991 3.657 9.128 8.438 9.878v-6.987h-2.54V12h2.54V9.797c0-2.506 1.492-3.89 3.777-3.89 1.094 0 2.238.195 2.238.195v2.46h-1.26c-1.243 0-1.63.771-1.63 1.562V12h2.773l-.443 2.89h-2.33v6.988C18.343 21.128 22 16.991 22 12z"/></svg>
+                        </a>
+                    </div>
+                    
+                    <!-- Instagram Icon -->
+                    <div class="social-wrapper">
+                        <span class="social-tooltip">Instagram</span>
+                        <a href="https://instagram.com" target="_blank" class="social-icon instagram" aria-label="Our Instagram">
+                            <span class="fill"></span>
+                            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M12.315 2c2.43 0 2.784.013 3.808.06 1.064.049 1.791.218 2.427.465a4.902 4.902 0 011.772 1.153 4.902 4.902 0 011.153 1.772c.247.636.416 1.363.465 2.427.048 1.067.06 1.407.06 4.123v.08c0 2.643-.012 2.987-.06 4.043-.049 1.064-.218 1.791-.465 2.427a4.902 4.902 0 01-1.153 1.772 4.902 4.902 0 01-1.772 1.153c-.636.247-1.363.416-2.427.465-1.067.048-1.407.06-4.123.06h-.08c-2.643 0-2.987-.012-4.043-.06-1.064-.049-1.791-.218-2.427-.465a4.902 4.902 0 01-1.772-1.153 4.902 4.902 0 01-1.153-1.772c-.247-.636-.416-1.363-.465-2.427-.047-1.024-.06-1.379-.06-3.808v-.63c0-2.43.013-2.784.06-3.808.049-1.064.218-1.791.465-2.427a4.902 4.902 0 011.153-1.772A4.902 4.902 0 015.45 2.525c.636-.247 1.363-.416 2.427-.465C8.901 2.013 9.256 2 11.685 2h.63zm-.081 1.802h-.468c-2.456 0-2.784.011-3.807.058-.975.045-1.504.207-1.857.344-.467.182-.8.398-1.15.748-.35.35-.566.683-.748 1.15-.137.353-.3.882-.344 1.857-.047 1.023-.058 1.351-.058 3.807v.468c0 2.456.011 2.784.058 3.807.045.975.207 1.504.344 1.857.182.466.399.8.748 1.15.35.35.683.566 1.15.748.353.137.882.3 1.857.344 1.054.048 1.37.058 4.041.058h.08c2.597 0 2.917-.01 3.96-.058.976-.045 1.505-.207 1.858-.344.466-.182.8-.398 1.15-.748.35-.35.566-.683.748-1.15.137-.353.3-.882.344-1.857.048-1.055.058-1.37.058-4.041v-.08c0-2.597-.01-2.917-.058-3.96-.045-.976-.207-1.505-.344-1.858a3.097 3.097 0 00-.748-1.15 3.098 3.098 0 00-1.15-.748c-.353-.137-.882-.3-1.857-.344-1.023-.047-1.351-.058-3.807-.058zM12 6.865a5.135 5.135 0 110 10.27 5.135 5.135 0 010-10.27zm0 1.802a3.333 3.333 0 100 6.666 3.333 3.333 0 000-6.666zm5.338-3.205a1.2 1.2 0 110 2.4 1.2 1.2 0 010-2.4z" clip-rule="evenodd"/></svg>
+                        </a>
+                    </div>
+                    
+                    <!-- TikTok Icon -->
+                    <div class="social-wrapper">
+                        <span class="social-tooltip">TikTok</span>
+                        <a href="https://tiktok.com" target="_blank" class="social-icon tiktok" aria-label="Our TikTok">
+                            <span class="fill"></span>
+                            <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 448 512"><path d="M448,209.91a210.06,210.06,0,0,1-122.77-39.25V349.38A162.55,162.55,0,1,1,185,188.31V278.2a74.62,74.62,0,1,0,52.23,71.18V0l88,0a121.18,121.18,0,0,0,1.86,22.17h0A122.18,122.18,0,0,0,381,102.39a121.43,121.43,0,0,0,67,20.14Z"/></svg>
+                        </a>
+                    </div>
+                </div>
+                <p class="text-[10px] text-slate-500 font-light">We answer fast on all social networks. Contact us anytime!</p>
+            </div>
+        </div>
+        
+        <div class="container mx-auto px-6 mt-16 pt-8 border-t border-white/10 text-center text-slate-500 text-xs font-light flex flex-col sm:flex-row justify-between items-center gap-4">
+            <div>
+                &copy; 2026 Roseau Hotel & Spa. All rights reserved.
+            </div>
+            <div class="text-[10px] text-slate-500 uppercase tracking-widest font-semibold">
+                Designed for Yoseph Ambaw & Team
+            </div>
+        </div>
+    </footer>
+
+    <!-- AI CHAT FLOATING TRIGGER -->
+    <button onclick="toggleAI()" class="fixed bottom-6 right-6 bg-amber-800 text-white hover:bg-slate-950 w-14 h-14 rounded-full flex items-center justify-center shadow-2xl z-50 transition transform hover:scale-110" aria-label="Open AI Spa Helper">
+        <svg class="w-6 h-6 animate-bounce" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z" />
+        </svg>
+    </button>
+
+    <!-- AI CHAT WINDOW -->
+    <div id="ai-chat" class="hidden fixed bottom-24 right-4 sm:right-6 left-4 sm:left-auto w-auto sm:w-[390px] max-h-[80vh] sm:max-h-[500px] glass-light p-4 sm:p-6 rounded-[2.5rem] shadow-2xl z-50 flex flex-col border border-white/50">
+        <div class="flex justify-between items-center mb-4 border-b border-slate-200/40 pb-2">
+            <div class="flex items-center gap-2">
+                <span class="w-2.5 h-2.5 rounded-full bg-emerald-500 animate-pulse"></span>
+                <div class="flex flex-col">
+                    <h4 class="font-serif font-bold text-sm text-slate-950">Roseau AI Helper</h4>
+                    <span class="text-[9px] font-bold text-slate-500 uppercase tracking-wider">Ask us about Spa and relaxation</span>
+                </div>
+            </div>
+            <button onclick="toggleAI()" class="text-slate-400 hover:text-slate-950 text-2xl leading-none">&times;</button>
+        </div>
+        
+        <div id="chat-content" class="flex-1 overflow-y-auto mb-4 p-4 text-xs bg-white/70 rounded-[1.8rem] border border-slate-900/5 space-y-3.5 leading-relaxed min-h-[220px]">
+            <p class="text-slate-800">
+                Hello! Welcome to <strong>Roseau Spa</strong>. Tell me how your body feels, and I will find the best massage or steam treatment for you!
+            </p>
+            <p class="text-slate-600 font-light text-[11px] italic">
+                *Quick Note: Children under 14 cannot use the jacuzzi/steam room. Book massages 3 hours before.
+            </p>
+            <div class="flex flex-wrap gap-2 pt-1">
+                <button onclick="suggestTreatment('stressed')" class="bg-amber-100 hover:bg-amber-200 text-amber-950 px-3 py-1.5 rounded-full font-semibold text-[10px]">I feel stressed</button>
+                <button onclick="suggestTreatment('back pain')" class="bg-amber-100 hover:bg-amber-200 text-amber-950 px-3 py-1.5 rounded-full font-semibold text-[10px]">I have back pain</button>
+                <button onclick="suggestTreatment('steam')" class="bg-amber-100 hover:bg-amber-200 text-amber-950 px-3 py-1.5 rounded-full font-semibold text-[10px]">Steam & Hot Tub</button>
+            </div>
+        </div>
+        
+        <div class="flex gap-2">
+            <input type="text" id="ai-input" placeholder="Type how your body feels here..." class="w-full p-4 rounded-full bg-white/90 border border-slate-900/10 text-xs focus:outline-none focus:border-amber-600 focus:bg-white transition duration-200">
+        </div>
+    </div>
+
+    <!-- SCRIPT BEHAVIOR LOGICS -->
+    <script>
+        // Toggle Mobile Menu Navigation
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobile-menu');
+            const hamburger = document.getElementById('hamburger-icon');
+            const close = document.getElementById('close-icon');
+            
+            if (menu.classList.contains('hidden')) {
+                menu.classList.remove('hidden');
+                hamburger.classList.add('hidden');
+                close.classList.remove('hidden');
+            } else {
+                menu.classList.add('hidden');
+                hamburger.classList.remove('hidden');
+                close.classList.add('hidden');
+            }
+        }
+
+        // Open and close the AI Helper
+        function toggleAI() {
+            const chat = document.getElementById('ai-chat');
+            if (chat.classList.contains('hidden')) {
+                chat.classList.remove('hidden');
+                const chatContent = document.getElementById('chat-content');
+                chatContent.scrollTop = chatContent.scrollHeight;
+            } else {
+                chat.classList.add('hidden');
+            }
+        }
+
+        // Trigger massage selections inside AI Chat
+        function suggestTreatment(type) {
+            const input = document.getElementById('ai-input');
+            input.value = "I feel " + type;
+            handleAISubmit(type);
+        }
+
+        // Selected room button behavior
+        function scrollToBooking(roomName) {
+            const roomDropdown = document.getElementById('client-room');
+            const bookingSection = document.getElementById('booking-section');
+            
+            if (roomDropdown && bookingSection) {
+                roomDropdown.value = roomName;
+                bookingSection.scrollIntoView({ behavior: 'smooth' });
+            }
+        }
+
+        // Redirect values directly to WhatsApp
+        document.getElementById('whatsappBookingForm').addEventListener('submit', function (e) {
+            e.preventDefault();
+            
+            const name = document.getElementById('client-name').value;
+            const phone = document.getElementById('client-phone').value;
+            const email = document.getElementById('client-email').value || "No Email Provided";
+            const room = document.getElementById('client-room').value;
+            const checkIn = document.getElementById('check-in').value;
+            const checkOut = document.getElementById('check-out').value;
+            
+            const message = `Hello Roseau Hotel Gondar!\n\nI want to book a room.\n\n` + 
+                            `• My Name: ${name}\n` +
+                            `• Phone: ${phone}\n` +
+                            `• Email: ${email}\n` +
+                            `• Selected Room: ${room}\n` +
+                            `• Check In: ${checkIn}\n` +
+                            `• Check Out: ${checkOut}\n\n` +
+                            `Please tell me if these dates are free. Thank you!`;
+                            
+            const encodedMessage = encodeURIComponent(message);
+            const whatsappNumber = "251907366898"; // Official phone
+            const whatsappURL = `https://wa.me/${whatsappNumber}?text=${encodedMessage}`;
+            
+            window.open(whatsappURL, '_blank');
+        });
+
+        // Keypress logic for AI Helper input
+        const inputField = document.getElementById('ai-input');
+        inputField.addEventListener('keypress', function (e) {
+            if (e.key === 'Enter' && inputField.value.trim() !== '') {
+                handleAISubmit(inputField.value);
+            }
+        });
+
+        // Easy-to-understand response formulations for local customers
+        function handleAISubmit(val) {
+            const textVal = val.toLowerCase();
+            const chatContent = document.getElementById('chat-content');
+            
+            // Show User message
+            chatContent.innerHTML += `<div class="text-right"><span class="inline-block bg-amber-800 text-white font-semibold px-3 py-2 rounded-2xl max-w-[80%]">${val}</span></div>`;
+            
+            let response = "I want to help you relax. Tell me if you have back pain, feel stressed, or if you want to use the hot steam room.";
+            let bookingActionLink = "";
+
+            if (textVal.includes('stressed') || textVal.includes('tired') || textVal.includes('sleep') || textVal.includes('relax')) {
+                response = "You should choose our **Soft Swedish Massage**. It uses very gentle strokes to help you relax and sleep like a baby. *Remember to tell us 3 hours before!*";
+                bookingActionLink = "https://wa.me/251907366898?text=Hello,%20I%20want%20to%20book%20a%20Soft%20Swedish%20Massage.";
+            } else if (textVal.includes('back') || textVal.includes('sore') || textVal.includes('pain') || textVal.includes('legs') || textVal.includes('muscle') || textVal.includes('hurt')) {
+                response = "You should get our **Strong Muscle Massage**. It is perfect to heal your sore body after walking and climbing around Gondar's castles.";
+                bookingActionLink = "https://wa.me/251907366898?text=Hello,%20I%20want%20to%20book%20a%20Strong%20Muscle%20Massage.";
+            } else if (textVal.includes('steam') || textVal.includes('hot') || textVal.includes('tub') || textVal.includes('jacuzzi')) {
+                response = "We have a clean hot steam room and warm hot-tub. *Rules: Children under 14 years old cannot go inside.*";
+                bookingActionLink = "https://wa.me/251907366898?text=Hello,%20I%20want%20to%20book%20a%20Steam%20Room%20Session.";
+            }
+
+            // Simulate realistic chat delay
+            setTimeout(() => {
+                chatContent.innerHTML += `<div class="text-left"><span class="inline-block bg-slate-100 text-slate-900 px-3.5 py-3 rounded-2xl max-w-[85%] shadow-inner border border-slate-50">${response}</span></div>`;
+                if(bookingActionLink) {
+                    chatContent.innerHTML += `<div class="text-left mt-1.5"><a href="${bookingActionLink}" target="_blank" class="inline-block bg-amber-800 hover:bg-slate-950 text-white px-4 py-2 rounded-full font-bold text-[10px] uppercase tracking-wider transition duration-300 shadow-md ml-2.5">Book This Massage via WhatsApp</a></div>`;
+                }
+                chatContent.scrollTop = chatContent.scrollHeight;
+            }, 300);
+            
+            inputField.value = '';
+        }
+    </script>
+</body>
+</html>
