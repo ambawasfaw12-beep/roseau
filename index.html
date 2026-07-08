@@ -676,6 +676,11 @@
             document.getElementById('booking-section').scrollIntoView({ behavior: 'smooth' });
         }
 
+        function goToBooking() {
+            document.getElementById('ai-chat').classList.add('hidden');
+            document.getElementById('booking-section').scrollIntoView({ behavior: 'smooth' });
+        }
+
         function suggestTreatment(type) {
             const input = document.getElementById('ai-input');
             input.value = "I feel " + type;
@@ -704,6 +709,7 @@
             
             setTimeout(() => {
                 chat.innerHTML += `<div class="text-left"><span class="inline-block bg-white/10 text-white px-3.5 py-2.5 rounded-xl border border-white/5">I recommend our Soft Swedish Massage to help you relax. You can book this directly below.</span></div>`;
+                chat.innerHTML += `<div class="text-left"><button onclick="goToBooking()" class="btn-blue text-white px-4 py-2 rounded-lg text-[11px] font-medium mt-1">Book Now</button></div>`;
                 chat.scrollTop = chat.scrollHeight;
             }, 400);
             inputField.value = '';
